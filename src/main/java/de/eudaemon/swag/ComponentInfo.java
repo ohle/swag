@@ -179,7 +179,7 @@ public class ComponentInfo extends NotificationBroadcasterSupport implements Com
     }
 
     private void tag(Component component) {
-        taggedComponents.put(component.hashCode(), component);
+        taggedComponents.put(System.identityHashCode(component), component);
     }
 
     private void installHotkeyListener(KeyStroke keyStroke) {

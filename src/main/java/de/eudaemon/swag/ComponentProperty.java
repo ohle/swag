@@ -158,7 +158,11 @@ public class ComponentProperty implements Serializable {
         if (c instanceof Container) {
             ListBuilder<Container> cb = b.assumeType(Container.class).category("Container");
             cb.add("layout", Container::getLayout);
-            cb.add("layoutManagerClassName", container -> container.getLayout().getClass().getName());
+            if (((Container) c).getLayout() != null) {
+                cb.add(
+                        "layoutManagerClassName",
+                        container -> container.getLayout().getClass().getName());
+            }
             cb.add("componentCount", Container::getComponentCount);
             cb.addArray("components", Container::getComponents);
             cb.add("insets", Container::getInsets);

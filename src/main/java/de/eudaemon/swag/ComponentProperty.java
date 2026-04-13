@@ -136,6 +136,12 @@ public class ComponentProperty implements Serializable {
             jb.addListeners("vetoableChangeListeners", JComponent::getVetoableChangeListeners);
             jb.addListeners("ancestorListeners", JComponent::getAncestorListeners);
 
+            jb.category("Accessibility");
+            jb.add("accessibleName", jc -> jc.getAccessibleContext().getAccessibleName());
+            jb.add("accessibleDescription", jc -> jc.getAccessibleContext().getAccessibleDescription());
+            jb.add("accessibleRole", jc -> jc.getAccessibleContext().getAccessibleRole().toString());
+            jb.add("accessibleStates", jc -> jc.getAccessibleContext().getAccessibleStateSet().toString());
+
             b = jb;
         }
 
